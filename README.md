@@ -10,22 +10,36 @@ Demonstrar um pipeline analítico completo de varejo e fluxo de caixa diário/me
 2. **Motor de KPIs & Data Quality (`src/kpi_engine.py`, `src/contracts.py`):** classificação determinística de Curva ABC (`A/B/C`), risco de ruptura de estoque, simulador What-If de margem/frete/volume e sanitização anti-XSS/Formula Injection.
 3. **Excel Automático & Dashboard Web BI (F2–F5):** workbook `.xlsx` formatado com fórmulas reais + dashboard executivo responsivo publicado via GitHub Pages (com paridade matemática Python ↔ JavaScript).
 
+## KPIs da Base Sintética (`seed=42`, ano `2026`)
+
+| Indicador | Valor |
+|---|---|
+| Pedidos / Unidades | **2.013** pedidos · **2.628** unidades (`18` SKUs) |
+| Receita Bruta | **R$ 300.856,40** (ticket médio **R$ 149,46**) |
+| CMV / Frete Motoboy / Fixas | **R$ 128.937,00** · **R$ 20.501,88** · **R$ 101.400,00** |
+| Lucro Operacional / Líquido | **R$ 151.417,52** (`50,3%`) · **R$ 50.017,52** (`16,6%`) |
+| Saldo de Caixa Final | **R$ 50.017,52** (conciliação **R$ 0,00** diff) |
+| Curva ABC / Ruptura | `A: 7 · B: 5 · C: 6` · `Crítico: 3 · Atenção: 1 · Saudável: 14` |
+| Data Quality (`DQ-01`–`DQ-07`) | **7/7 PASS** |
+
 ## Roadmap em Fases (F1–F5)
 
-- **F1: (Em andamento)** Arquitetura em grafos (Mermaid em texto), Design System Executivo BI, contratos Star Schema + 7 regras de DQ (`DQ-01`–`DQ-07`), DDL SQLite executável, `src/kpi_engine.py`, `src/contracts.py`, testes e CI.
-- **F2: (Planejada)** Gerador sintético determinístico (`seed=42`), carga ETL para SQLite (`data/vertice_varejo.db`), views/consultas analíticas SQL (`sql/02_views_bi.sql`) e validações `DQ-01`–`DQ-07`.
+- **F1: (Concluída)** Arquitetura em grafos (Mermaid em texto), Design System Executivo BI, contratos Star Schema + 7 regras de DQ (`DQ-01`–`DQ-07`), DDL SQLite executável, `src/kpi_engine.py`, `src/contracts.py`, testes e CI.
+- **F2: (Concluída)** Gerador sintético determinístico (`seed=42`), carga ETL para SQLite (`data/vertice_varejo.db`), 6 views analíticas SQL (`sql/02_views_bi.sql` com CTEs e Window Functions), auditoria `DQ-01`–`DQ-07` e exportação JSON/JS (`outputs/vertice_bi_resumo.json`, `site/assets/js/bi_data.js`).
 - **F3: (Planejada)** Gerador de pasta Excel executiva (`.xlsx` via `openpyxl` com fórmulas vivas e gráficos) + Dashboard Web BI interativo com Simulador What-If (paridade Python ↔ JS).
 - **F4: (Planejada)** Capa de portfólio `1280×769`, exportações JSON/CSV auditáveis e suíte visual desktop/mobile.
 - **F5: (Planejada)** Testes E2E (Node VM + navegador real), auditoria independente, deploy GitHub Pages e publicação nos portfólios (incluindo LinkedIn Projetos).
 
-## Documentação da F1
+## Documentação
 
 - [Arquitetura e Engenharia de Grafos](docs/F1_ARQUITETURA_E_GRAFO.md)
 - [Contratos de Dados, Star Schema & Data Quality](docs/F1_CONTRATOS_DADOS_E_DQ.md)
+- [Schema DDL SQLite](sql/01_schema.sql) · [Views Analíticas BI](sql/02_views_bi.sql)
 
-## Como executar lint e testes
+## Como executar pipeline, lint e testes
 
 ```bash
+python -m src.etl_pipeline
 ruff check src tests
 python -m pytest -v
 ```
