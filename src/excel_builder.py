@@ -440,12 +440,10 @@ def gerar_workbook_excel(output_path: Path = DEFAULT_XLSX, seed: int = 42) -> Pa
         conn.close()
 
     wb = Workbook()
-    ws_resumo_temp = wb.active
     ws_fluxo = _construir_aba_fluxo_caixa(wb, resumo)
     _construir_aba_curva_abc(wb, resumo)
     _construir_aba_auditoria_dq(wb, resumo)
     _construir_aba_resumo(wb, resumo, ws_fluxo)
-    _ = ws_resumo_temp
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output_path)
