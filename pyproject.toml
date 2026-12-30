@@ -13,6 +13,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+cover = [
+    "Pillow>=10.0",
+]
 dev = [
     "pytest>=8.0",
     "ruff>=0.6",

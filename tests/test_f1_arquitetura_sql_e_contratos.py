@@ -174,6 +174,14 @@ def test_kpi_engine_curva_abc_ruptura_e_simulador() -> None:
         avaliar_risco_ruptura(10, 2.0, True)  # type: ignore[arg-type]
     with pytest.raises(ValueError):
         simular_cenario_operacional(50000.0, 20000.0, 1000.0, 5000.0, variacao_preco_pct=99.0)
+    with pytest.raises(ValueError):
+        simular_cenario_operacional(
+            50000.0, 20000.0, 1000.0, 5000.0, variacao_preco_pct=float("nan")
+        )
+    with pytest.raises(ValueError):
+        simular_cenario_operacional(
+            50000.0, 20000.0, 1000.0, 5000.0, ganho_volume_pct=float("inf")
+        )
 
 
 def test_contracts_sanitizacao_e_validadores() -> None:

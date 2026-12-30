@@ -181,6 +181,7 @@
     setTxt("kpi-frete-pct", formatarPct(fretePct) + " da receita");
     setTxt("kpi-margem", formatarPct(margemBruta));
     setTxt("kpi-lucro-op", "Lucro op.: " + formatarBrlCurto(lucroOp));
+    setTxt("kpi-lucro-liq-label", canal === "todos" ? "Lucro Líquido" : "Lucro Op. Canal");
     setTxt("kpi-lucro-liq", formatarBrlCurto(lucroLiq));
     setTxt(
       "kpi-margem-liq",

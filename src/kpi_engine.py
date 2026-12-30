@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable
 from decimal import ROUND_HALF_EVEN, Decimal
 from typing import Any
@@ -24,6 +25,8 @@ def _validar_numero(
 ) -> float | int:
     if isinstance(valor, bool) or not isinstance(valor, (int, float)):
         raise ValueError(f"{nome} deve ser numérico.")
+    if not math.isfinite(valor):
+        raise ValueError(f"{nome} deve ser finito.")
     if inteiro and not isinstance(valor, int):
         raise ValueError(f"{nome} deve ser inteiro.")
     if estrito_min:
