@@ -3,7 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
+from decimal import ROUND_HALF_EVEN, Decimal
 from typing import Any
+
+
+def _round_half_even(valor: float, casas: int) -> float:
+    """Arredondamento decimal half-to-even (paridade exata com whatif_simulator.js)."""
+    exp = Decimal("1").scaleb(-casas)
+    return float(Decimal(f"{valor:.10f}").quantize(exp, rounding=ROUND_HALF_EVEN))
 
 
 def _validar_numero(
@@ -159,15 +166,15 @@ def simular_cenario_operacional(
         status = "Saudável"
 
     return {
-        "receita_base_brl": round(rec_base, 2),
-        "receita_projetada_brl": round(receita_proj, 2),
-        "cmv_projetado_brl": round(cmv_proj, 2),
-        "frete_projetado_brl": round(frete_proj, 2),
-        "despesas_fixas_brl": round(fixas, 2),
-        "margem_bruta_pct": round(margem_bruta_pct, 1),
-        "lucro_liquido_base_brl": round(lucro_liq_base, 2),
-        "lucro_liquido_projetado_brl": round(lucro_liq_proj, 2),
-        "delta_mensal_brl": round(delta_mensal, 2),
-        "delta_anual_brl": round(delta_anual, 2),
+        "receita_base_brl": _round_half_even(rec_base, 2),
+        "receita_projetada_brl": _round_half_even(receita_proj, 2),
+        "cmv_projetado_brl": _round_half_even(cmv_proj, 2),
+        "frete_projetado_brl": _round_half_even(frete_proj, 2),
+        "despesas_fixas_brl": _round_half_even(fixas, 2),
+        "margem_bruta_pct": _round_half_even(margem_bruta_pct, 1),
+        "lucro_liquido_base_brl": _round_half_even(lucro_liq_base, 2),
+        "lucro_liquido_projetado_brl": _round_half_even(lucro_liq_proj, 2),
+        "delta_mensal_brl": _round_half_even(delta_mensal, 2),
+        "delta_anual_brl": _round_half_even(delta_anual, 2),
         "status_operacional": status,
     }

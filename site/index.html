@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; script-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'"
+  >
+  <title>Vértice Varejo &amp; Fluxo — Dashboard Executivo BI, SQL &amp; Estoque</title>
+  <meta
+    name="description"
+    content="Dashboard executivo interativo sobre SQLite Star Schema (seed=42) com Fluxo de Caixa, Curva ABC, Risco de Ruptura, Simulador What-If e auditoria Data Quality."
+  >
+  <meta property="og:title" content="Vértice Varejo &amp; Fluxo — BI Executivo, SQL &amp; Excel">
+  <meta
+    property="og:description"
+    content="Pipeline completo Python + SQLite Star Schema + Excel automático (.xlsx) + Simulador What-If com dados 100% sintéticos."
+  >
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vértice Varejo & Fluxo — Dashboard Executivo BI",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Painel analítico demonstrativo construído sobre SQLite Star Schema, auditoria DQ-01 a DQ-07, Curva ABC e Simulador What-If com dados 100% sintéticos."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#kpis">Pular para os indicadores</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Vértice Varejo &amp; Fluxo — início">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-text">
+          <strong>Vértice</strong>
+          <small>VAREJO &amp; FLUXO · BI</small>
+        </span>
+      </a>
+
+      <nav class="nav-principal" aria-label="Navegação principal">
+        <a href="#kpis">KPIs</a>
+        <a href="#evolucao">Fluxo de Caixa</a>
+        <a href="#curva-abc">Curva ABC</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#qualidade-sql">Qualidade SQL</a>
+        <span class="badge-header">100% Sintético · SQLite</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero-strip">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Portfólio Dados, SQL, Excel &amp; BI · Ano 2026</span>
+          <h1>Controle de varejo, estoque e fluxo de caixa em um painel executivo.</h1>
+          <p class="hero-lead">
+            Construído sobre um <strong>SQLite Star Schema</strong> (3 dimensões + 2 fatos) com
+            6 views analíticas (CTEs e Window Functions), workbook Excel com fórmulas vivas e
+            Simulador What-If de margem e frete.
+          </p>
+        </div>
+
+        <div class="filter-panel" aria-label="Filtros executivos">
+          <div class="field">
+            <label for="filter-canal">Canal de venda</label>
+            <select id="filter-canal" name="canal">
+              <option value="todos">Todos os canais</option>
+              <option value="balcao">Balcão Loja</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="instagram">Instagram</option>
+              <option value="marketplace">Marketplace</option>
+            </select>
+          </div>
+          <div class="filter-meta">
+            <span id="active-scope-label" class="scope-pill">Recorte: Todos os canais · 2026</span>
+            <span class="scope-pill scope-pill-ok">DQ-01..DQ-07: 7/7 PASS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kpis" class="section-compact" aria-label="Indicadores executivos">
+      <div class="container">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Receita Bruta</span>
+            <strong id="kpi-receita" class="kpi-value">R$ 0</strong>
+            <span id="kpi-pedidos" class="kpi-sub">0 pedidos · 0 un</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">CMV (Mercadorias)</span>
+            <strong id="kpi-cmv" class="kpi-value">R$ 0</strong>
+            <span id="kpi-ticket" class="kpi-sub">Ticket médio: R$ 0</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Frete / Motoboy</span>
+            <strong id="kpi-frete" class="kpi-value">R$ 0</strong>
+            <span id="kpi-frete-pct" class="kpi-sub">0,0% da receita</span>
+          </article>
+          <article class="kpi-card kpi-card-cobalt">
+            <span class="kpi-label">Margem Bruta</span>
+            <strong id="kpi-margem" class="kpi-value">0,0%</strong>
+            <span id="kpi-lucro-op" class="kpi-sub">Lucro op.: R$ 0</span>
+          </article>
+          <article class="kpi-card kpi-card-emerald">
+            <span class="kpi-label">Lucro Líquido</span>
+            <strong id="kpi-lucro-liq" class="kpi-value">R$ 0</strong>
+            <span id="kpi-margem-liq" class="kpi-sub">Margem líq.: 0,0%</span>
+          </article>
+          <article class="kpi-card kpi-card-danger">
+            <span class="kpi-label">Risco de Ruptura</span>
+            <strong id="kpi-ruptura" class="kpi-value">0</strong>
+            <span id="kpi-ruptura-sub" class="kpi-sub">0 crítico(s) · 0 atenção</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evolucao" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Sazonalidade &amp; Liquidez · Jan–Dez 2026</span>
+          <h2>Evolução mensal de receita, canais e fluxo de caixa</h2>
+          <p>
+            Valores agregados diretamente das views SQLite (<code>vw_resumo_mensal</code>,
+            <code>vw_desempenho_canais</code> e <code>vw_fluxo_caixa_mensal</code>).
+          </p>
+        </div>
+
+        <div class="dash-two-col">
+          <article class="panel-card">
+            <h3>Receita Mensal por Período</h3>
+            <p class="panel-sub">Respeita o canal selecionado no topo.</p>
+            <div id="chart-mensal" class="bars-list"></div>
+          </article>
+
+          <article class="panel-card">
+            <h3>Participação por Canal de Venda</h3>
+            <p class="panel-sub">Receita, pedidos e margem operacional.</p>
+            <div id="chart-canais" class="bars-list"></div>
+          </article>
+        </div>
+
+        <article class="panel-card panel-spaced">
+          <div class="panel-head-row">
+            <div>
+              <h3>Fluxo de Caixa Consolidado (Entradas × Saídas × Saldo Acumulado)</h3>
+              <p class="panel-sub">
+                Reconciliação 100% entre <code>fato_vendas</code> e
+                <code>fato_despesas_caixa</code> (diferença R$ 0,00).
+              </p>
+            </div>
+            <span id="caixa-final-badge" class="status-pill status-ok">Saldo final: R$ 0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Mês</th>
+                  <th scope="col">Entradas</th>
+                  <th scope="col">Saídas</th>
+                  <th scope="col">Saldo Mensal</th>
+                  <th scope="col">Saldo Acumulado</th>
+                </tr>
+              </thead>
+              <tbody id="caixa-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="curva-abc" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Priorização de Compras &amp; Estoque</span>
+          <h2>Curva ABC e risco de ruptura por SKU</h2>
+          <p>
+            Classificação determinística (<code>A &le; 80%</code>, <code>B &le; 95%</code>,
+            <code>C &gt; 95%</code>) combinada à cobertura em dias frente ao lead time.
+          </p>
+        </div>
+
+        <div class="table-controls">
+          <div class="inline-field">
+            <label for="filter-abc">Classe ABC</label>
+            <select id="filter-abc">
+              <option value="todas">Todas (A, B, C)</option>
+              <option value="A">Classe A</option>
+              <option value="B">Classe B</option>
+              <option value="C">Classe C</option>
+            </select>
+          </div>
+          <div class="inline-field">
+            <label for="filter-ruptura">Status ruptura</label>
+            <select id="filter-ruptura">
+              <option value="todos">Todos os status</option>
+              <option value="Crítico">Crítico</option>
+              <option value="Atenção">Atenção</option>
+              <option value="Saudável">Saudável</option>
+            </select>
+          </div>
+          <span id="abc-count" class="count-label">18 SKU(s) exibido(s)</span>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Rank</th>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Produto</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col">Unidades</th>
+                  <th scope="col">Receita</th>
+                  <th scope="col">% Part.</th>
+                  <th scope="col">Classe</th>
+                  <th scope="col">Estoque</th>
+                  <th scope="col">Cobertura</th>
+                  <th scope="col">Risco</th>
+                </tr>
+              </thead>
+              <tbody id="abc-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tomada de Decisão · Paridade Python ↔ JS</span>
+          <h2>Simulador What-If de Margem, Frete e Volume</h2>
+          <p>
+            Partindo da média mensal real da base sintética, simule ajustes de preço, negociação
+            de motoboy/frete e crescimento de pedidos antes de alterar a operação.
+          </p>
+        </div>
+
+        <div class="preset-bar" aria-label="Cenários rápidos">
+          <button id="preset-conservador" class="btn btn-outline btn-sm" type="button">
+            Conservador (Base)
+          </button>
+          <button id="preset-otimizar" class="btn btn-primary btn-sm" type="button">
+            Otimizar Frete + Preço
+          </button>
+          <button id="preset-estresse" class="btn btn-danger-outline btn-sm" type="button">
+            Estresse (-15%)
+          </button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="panel-card">
+            <div class="field-row">
+              <div class="field">
+                <label for="sim-receita">Receita mensal base (R$)</label>
+                <input id="sim-receita" type="number" step="100" min="100" max="100000000">
+              </div>
+              <div class="field">
+                <label for="sim-cmv">CMV mensal base (R$)</label>
+                <input id="sim-cmv" type="number" step="100" min="0" max="100000000">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="sim-frete">Frete / motoboy mensal (R$)</label>
+                <input id="sim-frete" type="number" step="50" min="0" max="50000000">
+              </div>
+              <div class="field">
+                <label for="sim-fixas">Despesas fixas mensais (R$)</label>
+                <input id="sim-fixas" type="number" step="100" min="0" max="50000000">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="sim-var-preco">Variação de preço (%)</label>
+                <input id="sim-var-preco" type="number" step="0.5" min="-25" max="40" value="0">
+              </div>
+              <div class="field">
+                <label for="sim-red-frete">Redução de frete (%)</label>
+                <input id="sim-red-frete" type="number" step="1" min="0" max="60" value="0">
+              </div>
+            </div>
+            <div class="field">
+              <label for="sim-vol">Ganho / queda de volume (%)</label>
+              <input id="sim-vol" type="number" step="1" min="-30" max="60" value="0">
+            </div>
+            <div class="sim-actions">
+              <button id="btn-simular" class="btn btn-primary btn-lg" type="button">
+                Recalcular cenário
+              </button>
+              <button id="btn-reset-sim" class="btn btn-outline btn-lg" type="button">
+                Resetar base
+              </button>
+            </div>
+            <p id="sim-feedback" class="sim-feedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <aside class="sim-result-card" aria-label="Resultado da simulação">
+            <span class="result-kicker">Lucro líquido mensal projetado</span>
+            <strong id="sim-lucro-liq" class="result-hero">R$ 0,00</strong>
+            <span id="sim-status" class="status-pill status-ok">Saudável</span>
+
+            <dl class="result-dl">
+              <div>
+                <dt>Receita projetada</dt>
+                <dd id="sim-receita-proj">R$ 0,00</dd>
+              </div>
+              <div>
+                <dt>Margem bruta</dt>
+                <dd id="sim-margem-proj">0,0%</dd>
+              </div>
+              <div>
+                <dt>Frete projetado</dt>
+                <dd id="sim-frete-proj">R$ 0,00</dd>
+              </div>
+              <div>
+                <dt>Impacto mensal vs base</dt>
+                <dd id="sim-delta-mes">R$ 0,00</dd>
+              </div>
+              <div>
+                <dt>Impacto em 12 meses</dt>
+                <dd id="sim-delta-ano">R$ 0,00</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="qualidade-sql" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Governança &amp; Engenharia SQL</span>
+          <h2>Auditoria Data Quality (DQ-01 a DQ-07)</h2>
+          <p>
+            Cada carga do pipeline valida integridade referencial, conciliação financeira,
+            cobertura temporal, Curva ABC e proteção contra Formula Injection.
+          </p>
+        </div>
+
+        <div id="dq-grid" class="dq-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Vértice Varejo &amp; Fluxo</strong>
+        <p>
+          Projeto autoral de portfólio 100% com dados sintéticos (<code>seed=42</code>). Nenhum
+          dado pessoal ou empresa real é utilizado.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span>Workbook Excel: <code>outputs/vertice_controle_estoque_caixa.xlsx</code></span>
+        <span>
+          Wendell Barbosa Costa · Tecnólogo em Ciência de Dados e Inteligência Artificial
+          (Instituto Infnet)
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/bi_data.js"></script>
+  <script src="assets/js/whatif_simulator.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
