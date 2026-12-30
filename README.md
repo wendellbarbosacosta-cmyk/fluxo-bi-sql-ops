@@ -27,7 +27,7 @@ Demonstrar um pipeline analítico completo de varejo e fluxo de caixa diário/me
 - **F1: (Concluída)** Arquitetura em grafos (Mermaid em texto), Design System Executivo BI, contratos Star Schema + 7 regras de DQ (`DQ-01`–`DQ-07`), DDL SQLite executável, `src/kpi_engine.py`, `src/contracts.py`, testes e CI.
 - **F2: (Concluída)** Gerador sintético determinístico (`seed=42`), carga ETL para SQLite (`data/vertice_varejo.db`), 6 views analíticas SQL (`sql/02_views_bi.sql` com CTEs e Window Functions), auditoria `DQ-01`–`DQ-07` e exportação JSON/JS (`outputs/vertice_bi_resumo.json`, `site/assets/js/bi_data.js`).
 - **F3: (Concluída)** Gerador de pasta Excel executiva ([outputs/vertice_controle_estoque_caixa.xlsx](outputs/vertice_controle_estoque_caixa.xlsx) via `openpyxl`, 4 abas, fórmulas vivas e gráfico nativo) + Dashboard Executivo Web BI (`site/index.html`, CSP estrita, `<progress>`, filtros dinâmicos e Simulador What-If com paridade decimal Python ↔ JS).
-- **F4: (Planejada)** Capa de portfólio `1280×769`, exportações JSON/CSV auditáveis e suíte visual desktop/mobile.
+- **F4: (Concluída)** Capa executiva `1280×769` ([outputs/capa_fluxo_bi_1280x769.png](outputs/capa_fluxo_bi_1280x769.png) + `og:image`), 4 CSVs auditáveis UTF-8-SIG em `outputs/csv/` (anti-Formula Injection) e guia Power BI DAX ([docs/MEDIDAS_DAX_POWERBI.md](docs/MEDIDAS_DAX_POWERBI.md)).
 - **F5: (Planejada)** Testes E2E (Node VM + navegador real), auditoria independente, deploy GitHub Pages e publicação nos portfólios (incluindo LinkedIn Projetos).
 
 ## Documentação

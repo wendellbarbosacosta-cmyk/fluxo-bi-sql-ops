@@ -1,0 +1,19 @@
+﻿rank_receita,sku,nome,categoria,custo_unitario_brl,preco_venda_brl,estoque_atual,estoque_minimo,lead_time_dias,unidades_vendidas,receita_brl,participacao_pct,acumulado_pct,classe_abc,cobertura_dias,status_ruptura
+1,VRT-002,Cafeteira Prensa Inox,Utilidades,74.0,169.9,4,15,6,312,53008.8,17.62,17.62,A,4.7,Crítico
+2,VRT-001,Kit Café Especial 1kg,Bebidas,58.0,129.9,5,20,7,399,51830.1,17.23,34.85,A,4.6,Crítico
+3,VRT-003,Garrafa Térmica 1L Pro,Utilidades,48.0,119.0,3,18,7,305,36295.0,12.06,46.91,A,3.6,Crítico
+4,VRT-005,Cesta Presente Premium,Kits,85.0,198.0,6,12,8,177,35046.0,11.65,58.56,A,12.5,Atenção
+5,VRT-004,Moedor Manual Aço,Acessórios,62.0,145.0,8,14,6,234,33930.0,11.28,69.84,A,12.5,Saudável
+6,VRT-007,Chaleira Bico de Ganso,Utilidades,70.0,154.0,14,12,7,131,20174.0,6.71,76.54,A,38.9,Saudável
+7,VRT-006,Blend Torra Média 500g,Bebidas,31.0,74.9,9,20,5,182,13631.8,4.53,81.07,A,18.0,Saudável
+8,VRT-008,Caneca Térmica 450ml,Acessórios,29.0,69.9,45,22,5,173,12092.7,4.02,85.09,B,95.7,Saudável
+9,VRT-009,Kit Coador V60 + Filtros,Kits,38.0,89.9,42,18,5,132,11866.8,3.94,89.04,B,116.7,Saudável
+10,VRT-012,Duo Xícaras Parede Dupla,Utilidades,26.0,64.9,60,18,4,119,7723.1,2.57,91.6,B,181.8,Saudável
+11,VRT-011,Balança Digital Barista,Acessórios,44.0,99.0,22,14,6,74,7326.0,2.44,94.04,B,110.0,Saudável
+12,VRT-010,Xarope Baunilha Artesanal,Bebidas,22.0,54.9,55,20,4,98,5380.2,1.79,95.83,B,203.7,Saudável
+13,VRT-017,Kit Degustação 3 Origens,Kits,42.0,95.0,18,10,6,41,3895.0,1.29,97.12,C,163.6,Saudável
+14,VRT-013,Café Descafeinado 250g,Bebidas,19.0,46.9,34,15,5,52,2438.8,0.81,97.93,C,242.9,Saudável
+15,VRT-015,Pote Hermético Vidro,Utilidades,21.0,49.9,40,15,5,48,2395.2,0.8,98.73,C,307.7,Saudável
+16,VRT-016,Filtro Papel 100un,Acessórios,11.0,27.9,95,25,3,65,1813.5,0.6,99.33,C,527.8,Saudável
+17,VRT-014,Escova Limpeza Moedor,Acessórios,9.0,24.9,80,20,4,42,1045.8,0.35,99.68,C,666.7,Saudável
+18,VRT-018,Colher Medidora Inox,Acessórios,8.0,21.9,90,20,4,44,963.6,0.32,100.0,C,750.0,Saudável

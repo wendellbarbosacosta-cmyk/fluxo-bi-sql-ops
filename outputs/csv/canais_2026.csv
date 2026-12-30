@@ -1,0 +1,5 @@
+﻿canal_id,codigo,nome,taxa_comissao_pct,pedidos,unidades,receita_brl,cmv_brl,frete_motoboy_brl,lucro_operacional_brl,ticket_medio_brl,margem_operacional_pct
+2,whatsapp,WhatsApp,0.0,671,868,97555.1,41781.0,8376.75,47397.35,145.39,48.6
+1,balcao,Balcão Loja,0.0,620,802,93180.5,40025.0,0.0,53155.5,150.29,57.0
+3,instagram,Instagram,2.5,399,523,59894.8,25637.0,6058.56,28199.24,150.11,47.1
+4,marketplace,Marketplace,12.0,323,435,50226.0,21494.0,6066.57,22665.43,155.5,45.1
